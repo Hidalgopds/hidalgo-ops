@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hidalgo Ops: get your operation off paper</title>
-<meta name="description" content="Hidalgo Ops maps how your field or shop operation really runs, fixes the process, then builds the digital system around it. Based in Katy, Texas.">
+<title>Operations consulting for construction and field crews in Houston | Hidalgo Ops</title>
+<meta name="description" content="Hidalgo Ops maps how your field or shop operation really runs, fixes the process, then sets up the digital system for it. Katy, Texas, serving the Houston area.">
 <link rel="canonical" href="https://hidalgoops.com/">
 <link rel="alternate" hreflang="en" href="https://hidalgoops.com/">
 <link rel="alternate" hreflang="es" href="https://hidalgoops.com/es/">
@@ -19,6 +19,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Hidalgo Ops","url":"https://hidalgoops.com/","email":"daniel@hidalgoops.com","image":"https://hidalgoops.com/assets/og-en.png","address":{"@type":"PostalAddress","addressLocality":"Katy","addressRegion":"TX","addressCountry":"US"},"areaServed":"Houston metropolitan area","knowsLanguage":["en","es"]}</script>
 </head>
@@ -41,9 +42,10 @@
   <div class="wrap">
     <div class="pitch">
       <h1>Get your operation off paper.</h1>
-      <p>We learn how your crew really works, fix the process, and build the digital system around it. For construction, industrial and field service companies around Houston.</p>
-      <div class="row"><a class="btn" href="#contact">Book a free 30-minute call</a>
-      <a class="link" href="#cost">See what paper costs you</a></div>
+      <p>We are an operations consulting firm in Katy, Texas. We fix how work moves between the field and the office, then set up the digital system for it. For construction, industrial and field service companies around Houston.</p>
+      <div class="row"><a class="btn" href="#contact">Book a free 18-minute call</a>
+      </div>
+      <p class="alt">Small contractor? <a href="#bsynch">Try BSynch free for 14 days</a></p>
     </div>
     <figure class="compare" id="compare">
       <div class="sheet digital">
@@ -78,23 +80,27 @@
 
 <section class="cost band" id="cost">
   <div class="wrap">
+    <div>
     <div class="intro">
       <h2>Paper looks free until you count the hours</h2>
-      <p>Put in your own numbers. The example is a 12-person crew.</p>
+      <p>Put in your own numbers. The example: 4 people filling in forms, and 6 office hours a week typing them up.</p>
     </div>
     <form class="calc" id="calc">
-      <label for="c-people">People who fill in paper<output for="c-people"></output><input id="c-people" type="range" min="1" max="100" value="12"></label>
-      <label for="c-min">Minutes each, per day<output for="c-min"></output><input id="c-min" type="range" min="5" max="60" step="5" value="15"></label>
-      <label for="c-office">Office hours retyping it, per week<output for="c-office"></output><input id="c-office" type="range" min="0" max="60" value="6"></label>
-      <label for="c-rate">Cost of one hour, with taxes and benefits<output for="c-rate"></output><input id="c-rate" type="range" min="15" max="120" value="35"></label>
+      <div><label for="c-people">People who fill in paper</label><output for="c-people">4</output><button type="button" data-step="-1" aria-label="Fewer people">&minus;</button><input id="c-people" type="range" min="1" max="50" value="4"><button type="button" data-step="1" aria-label="More people">+</button></div>
+      <div><label for="c-min">Minutes each, per day</label><output for="c-min">20</output><button type="button" data-step="-1" aria-label="Fewer minutes">&minus;</button><input id="c-min" type="range" min="5" max="60" step="5" value="20"><button type="button" data-step="1" aria-label="More minutes">+</button></div>
+      <div><label for="c-office">Office hours typing it up, per week</label><output for="c-office">6</output><button type="button" data-step="-1" aria-label="Fewer office hours">&minus;</button><input id="c-office" type="range" min="0" max="40" value="6"><button type="button" data-step="1" aria-label="More office hours">+</button></div>
+      <div><label for="c-rate">Average cost of one hour, with taxes and benefits</label><output for="c-rate">$35</output><button type="button" data-step="-1" aria-label="Lower hourly cost">&minus;</button><input id="c-rate" type="range" min="15" max="120" value="35"><button type="button" data-step="1" aria-label="Higher hourly cost">+</button></div>
     </form>
-    <div class="ticket" aria-live="polite">
+    </div>
+    <div class="ticket">
+      <div aria-live="polite">
       <span>Paperwork costs you about</span>
-      <strong id="total">$36,750</strong>
-      <span>a year, or <b id="hours">1,050</b> hours</span>
-      <div class="split"><i id="s-field"></i><i id="s-office"></i></div>
-      <p class="keys"><span>Field <b id="k-field"></b></span><span>Office <b id="k-office"></b></span></p>
-      <button class="btn dark" type="button" id="use">Talk to us about this number</button>
+      <strong id="total">$22,200</strong>
+      <span>a year, or <b id="hours">633</b> hours</span>
+      </div>
+      <div class="split"><i id="s-field" style="flex:333"></i><i id="s-office" style="flex:300"></i></div>
+      <p class="keys"><span>Field <b id="k-field">$11,700</b></span><span>Office <b id="k-office">$10,500</b></span></p>
+      <button class="btn dark" type="button" id="use">Ask us how much of this you can cut</button>
       <small>250 field days and 50 office weeks a year. This is what the time costs today, not a promise of savings. Lost tickets and rework are not included.</small>
     </div>
   </div>
@@ -107,32 +113,37 @@
       <p>Software on top of a broken process gives you the same mess, faster.</p>
     </div>
     <ol>
-      <li><h3>Walk the job</h3><p>We map how work moves today, with Lean Six Sigma methods, and find where time and information get lost.</p><p class="get">You get: a map of the process and its gaps</p></li>
-      <li><h3>Set up the system</h3><p>We cut the steps nobody needs and configure the tools to your sites, crews and reports.</p><p class="get">You get: a working system to test</p></li>
-      <li><h3>Roll it out on site</h3><p>We are there for the launch and train the crew on their own work, not on slides.</p><p class="get">You get: a crew that uses it</p></li>
-      <li><h3>Keep it running</h3><p>Monthly support, updates and changes as your operation changes.</p><p class="get">You get: someone who answers</p></li>
+      <li><h3>Walk the job</h3><p>We follow the work from the field to the office, with Lean Six Sigma methods, and find where time and information get lost.</p><p class="get">A map of the process and its gaps</p></li>
+      <li><h3>Fix the process</h3><p>We cut the steps nobody needs and agree with your people on who records what, and when.</p><p class="get">A simpler way to do the same work</p></li>
+      <li><h3>Set it up on site</h3><p>We configure or build the tools for your sites, crews and reports, and train the crew on their own work, not on slides.</p><p class="get">A working system and a trained crew</p></li>
+      <li><h3>Keep it running</h3><p>Monthly support, updates and changes as your operation changes.</p><p class="get">Support after the launch</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="field band">
+  <div class="wrap">
+    <h2>Started in the field, not in a software office</h2>
+    <p>Hidalgo Ops was started by someone who has managed crews, tracked production and moved operations off paper from zero. We work in English and Spanish, in person, across the Houston area.</p>
   </div>
 </section>
 
 <section class="services band" id="services">
   <div class="wrap">
-    <h2>What we can take off your plate</h2>
+    <h2>If this sounds like your week, let's talk</h2>
     <div class="list">
-      <article><h3>Operations consulting</h3><p>If the job runs on habit instead of process, we measure it, cut the waste and redesign the workflow before you spend on technology.</p></article>
-      <article><h3>Operations digitalization</h3><p>Logs, checklists, tickets and approvals move from paper to a system built around how your operation runs, end to end.</p></article>
-      <article><h3>KPI dashboards and reporting</h3><p>Power BI or web dashboards that show attendance, progress, cost and open issues on one screen.</p></article>
-      <article><h3>Hiring and crew systems</h3><p>Applications, onboarding and crew assignments in one place, with a record you can go back to.</p></article>
-      <article><h3>Site infrastructure</h3><p>Planning for the physical layer: industrial WiFi, cabling, sensors, cameras and access control. Licensed work goes to licensed installers.</p></article>
-      <article><h3>Digital presence</h3><p>Google, LinkedIn and brand basics, so the company looks as solid online as it is on site.</p></article>
+      <article><q>Who has Tuesday's tickets?</q><h3>Operations digitalization</h3><p>Daily logs, checklists, tickets and approvals leave paper and land in one system, end to end.</p></article>
+      <article><q>Nobody told me we were behind.</q><h3>KPI dashboards and reporting</h3><p>Attendance, progress, cost and open issues on one screen, in Power BI or on the web.</p></article>
+      <article><q>Text me who's on site tomorrow.</q><h3>Hiring and crew systems</h3><p>Applications, onboarding and crew assignments in one place, with a record you can go back to.</p></article>
     </div>
+    <p class="also">We also plan site WiFi, cabling, sensors, cameras and access control, with licensed installers where the work requires it. And we can set up your Google and LinkedIn presence.</p>
   </div>
 </section>
 
 <section class="product band" id="bsynch">
   <div class="wrap">
     <div class="intro">
-      <img src="assets/bsynch.png" width="184" height="68" alt="BSynch">
+      <img src="assets/bsynch.webp" width="184" height="68" alt="BSynch" loading="lazy">
       <h2>Our own software, for the jobs we kept seeing done on paper</h2>
     </div>
     <div class="flow">
@@ -150,18 +161,17 @@
     <div class="large">
       <h3>For larger crews</h3>
       <p>The field operations edition covers crew check-in, timesheets, inventory and issue tracking. It is not on public sale yet. We are talking with companies one at a time.</p>
-      <a class="link" href="#contact" data-topic="bsynch">Ask about it</a>
+      <a class="link" href="#contact" data-topic="bsynch">Ask about this edition</a>
     </div>
   </div>
 </section>
 
 <section class="faq band" id="faq">
   <div class="wrap">
-    <div class="intro"><h2>Fair questions</h2>
-    <p>Hidalgo Ops was started by someone who has managed crews, tracked production and moved operations off paper from zero. Ask us anything you would ask a coworker.</p></div>
+    <div class="intro"><h2>Common questions</h2></div>
     <div class="qs">
       <details open><summary>Do we have to use BSynch?</summary><p>No. We start with your process. BSynch is one option, and so are Power BI or a system built for you.</p></details>
-      <details><summary>What does it cost?</summary><p>The first 30-minute call is free. After that the price depends on how many sites and people you have and what is already in place, so we quote once we have seen the operation.</p></details>
+      <details><summary>What does it cost?</summary><p>The first 18-minute call is free. After that the price depends on how many sites and people you have and what is already in place, so we quote once we have seen the operation.</p></details>
       <details><summary>My crew will not use an app. Then what?</summary><p>That usually means the app asks for more work than the paper did. We design with the people who fill it in and train them on site, in English or Spanish.</p></details>
       <details><summary>Where do you work?</summary><p>We are based in Katy, Texas, and go on site across the Houston area.</p></details>
     </div>
@@ -171,33 +181,28 @@
 <section class="contact band" id="contact">
   <div class="wrap">
     <div class="intro">
-      <h2>Tell us what still runs on paper</h2>
-      <p>A 30-minute call, no sales script. If we can't help, we will tell you.</p>
-      <p>Or write to<br><a class="mail" href="mailto:daniel@hidalgoops.com">daniel@hidalgoops.com</a></p>
+      <h2>Book your free 18-minute call</h2>
+      <p>Tell us what still runs on paper and when to call. No sales script.</p>
+      <h3>What happens on the call</h3>
+      <ul><li>You tell us how the work moves today.</li><li>We ask where it gets stuck.</li><li>We tell you if we can help. If we can't, we say so.</li></ul>
+      <p>Prefer to write?<br><a class="mail" href="mailto:daniel@hidalgoops.com">daniel@hidalgoops.com</a></p>
     </div>
     <form id="lead" class="slip" novalidate>
+      <noscript><p>This form needs JavaScript. Please write to daniel@hidalgoops.com instead.</p><style>#lead>:not(noscript){display:none!important}</style></noscript>
       <div class="two">
-        <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
-        <label for="f-company">Company<input id="f-company" name="company" autocomplete="organization"></label>
-        <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-        <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+        <div><label for="f-company">Company (optional)</label><input id="f-company" name="company" autocomplete="organization"></div>
+        <div><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="e-phone h-reach"><p class="err" id="e-phone"></p></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email h-reach"><p class="err" id="e-email"></p></div>
       </div>
-      <label for="f-topic">What do you need?<select id="f-topic" name="topic">
-        <option value="unsure">Not sure yet, let's talk</option>
-        <option value="consulting">Operations consulting</option>
-        <option value="digital">Operations digitalization</option>
-        <option value="kpi">KPI dashboards and reporting</option>
-        <option value="crew">Hiring and crew systems</option>
-        <option value="infra">Site infrastructure</option>
-        <option value="presence">Digital presence</option>
-        <option value="bsynch">BSynch for larger crews</option>
-      </select></label>
-      <label for="f-msg">What is the biggest headache right now?<textarea id="f-msg" name="message" rows="4"></textarea></label>
+      <p class="hint" id="h-reach">Phone or email, whichever you prefer.</p>
+      <div><label for="f-time">Best time to call</label><select id="f-time" name="time"><option>Any time</option><option>Morning</option><option>Midday</option><option>After 4 PM</option></select></div>
+      <div><label for="f-msg">What still runs on paper?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+      <input type="hidden" id="f-topic" name="topic" value="">
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="err" id="err" role="alert"></p>
-      <button class="btn dark" type="submit">Send message</button>
-      <div class="done" id="done" tabindex="-1" hidden><p id="done-t"></p><button type="button" class="link" id="copy">Copy the message</button></div>
-      <noscript><p>This form needs JavaScript. Please email us instead.</p></noscript>
+      <button class="btn dark" type="submit" id="go">Write the email for me</button>
+      <p class="hint" id="note">This opens your email with the request written. You just press send.</p>
+      <div class="done" id="done" tabindex="-1" hidden><p id="done-t"></p><pre id="done-m"></pre><p class="row" id="done-a"><a class="link" id="a-mail">Open my email</a><a class="link" id="a-gmail" target="_blank" rel="noopener">Open in Gmail</a><button type="button" class="link" id="copy">Copy the message</button></p></div>
     </form>
   </div>
 </section>

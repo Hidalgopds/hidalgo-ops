@@ -13,7 +13,9 @@
   const box = $('compare'), wipe = $('wipe');
   const setWipe = v => box.style.setProperty('--x', v + '%');
   let touched = false;
-  wipe.addEventListener('input', () => { touched = true; setWipe(wipe.value); });
+  const say = () => wipe.setAttribute('aria-valuetext', t(`${wipe.value}% paper`, `${wipe.value}% papel`));
+  say();
+  wipe.addEventListener('input', () => { touched = true; setWipe(wipe.value); say(); });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const from = 100, to = +wipe.value, wait = 700, dur = 1300;
     let t0;
@@ -35,12 +37,14 @@
   const cost = () => {
     const v = id => +$(id).value, rate = v('c-rate');
     const field = v('c-people') * v('c-min') / 60 * FIELD_DAYS, office = v('c-office') * OFFICE_WEEKS;
-    return { people: v('c-people'), field, office, rate, hours: field + office, total: (field + office) * rate };
+    // Rounded to the nearest $100 so the two parts always add up to the headline.
+    const round = n => Math.round(n / 100) * 100, usdField = round(field * rate), usdOffice = round(office * rate);
+    return { people: v('c-people'), field, office, hours: field + office, usdField, usdOffice, total: usdField + usdOffice };
   };
   const draw = () => {
     for (const i of calc.querySelectorAll('input')) {
       i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%');
-      i.previousElementSibling.textContent = (i.id === 'c-rate' ? '$' : '') + i.value;
+      i.parentElement.querySelector('output').textContent = (i.id === 'c-rate' ? '$' : '') + i.value;
     }
     const c = cost();
     $('total').textContent = usd(c.total);
@@ -48,10 +52,17 @@
     $('s-field').style.flex = c.field;
     $('s-office').style.flex = c.office;
     $('s-office').hidden = !c.office;
-    $('k-field').textContent = usd(c.field * c.rate);
-    $('k-office').textContent = usd(c.office * c.rate);
+    $('k-field').textContent = usd(c.usdField);
+    $('k-office').textContent = usd(c.usdOffice);
   };
   calc.addEventListener('input', draw);
+  calc.addEventListener('click', e => {
+    const b = e.target.closest('[data-step]');
+    if (!b) return;
+    const i = b.parentElement.querySelector('input');
+    b.dataset.step > 0 ? i.stepUp() : i.stepDown();
+    draw();
+  });
   calc.addEventListener('submit', e => e.preventDefault());
   draw();
 
@@ -59,10 +70,11 @@
   $('use').addEventListener('click', () => {
     const c = cost(), m = $('f-msg');
     const line = t(
-      `Paperwork costs us about ${usd(c.total)} a year (${c.people} people, ${num(c.hours)} hours).`,
-      `El papeleo nos cuesta unos ${usd(c.total)} al año (${c.people} personas, ${num(c.hours)} horas).`);
+      `Paperwork costs us about ${usd(c.total)} a year (${c.people} ${c.people === 1 ? 'person' : 'people'}, ${num(c.hours)} hours).`,
+      `El papeleo nos cuesta unos ${usd(c.total)} al año (${c.people} ${c.people === 1 ? 'persona' : 'personas'}, ${num(c.hours)} horas).`);
     m.value = added && m.value.includes(added) ? m.value.replace(added, line) : (m.value ? m.value + '\n' : '') + line + '\n';
     added = line;
+    $('done').hidden = true;
     $('contact').scrollIntoView();
     $('f-name').focus({ preventScroll: true });
   });
@@ -71,37 +83,50 @@
     a.addEventListener('click', () => { $('f-topic').value = a.dataset.topic; });
 
   // Contact form
-  const form = $('lead'), err = $('err'), done = $('done'), btn = form.querySelector('[type=submit]');
+  const form = $('lead'), done = $('done'), btn = $('go');
+  if (LEAD_ENDPOINT) { btn.textContent = t('Request my call', 'Solicitar mi llamada'); $('note').hidden = true; }
   const compose = d => [
-    `${t('Name', 'Nombre')}: ${d.name}`,
-    d.company && `${t('Company', 'Empresa')}: ${d.company}`,
-    `${t('Email', 'Correo')}: ${d.email}`,
-    d.phone && `${t('Phone', 'Teléfono')}: ${d.phone}`,
-    `${t('Topic', 'Tema')}: ${$('f-topic').selectedOptions[0].text}`,
-    '', d.message
-  ].filter(x => x !== '' || x === d.message).filter(Boolean).join('\n');
-  let last = '';
-  const finish = text => { $('done-t').textContent = text; done.hidden = false; done.focus(); };
-  const viaEmail = d => {
-    const s = t('Website message from ', 'Mensaje de la web de ') + (d.company || d.name);
-    location.href = `mailto:${MAILBOX}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(last)}`;
-    finish(t(`Your email app should open with the message ready. Press send there to reach us. If nothing opened, copy the message and email it to ${MAILBOX}.`,
-             `Se debe abrir su correo con el mensaje listo. Presione enviar ahí para que nos llegue. Si no se abrió, copie el mensaje y mándelo a ${MAILBOX}.`));
+    [t('Name', 'Nombre'), d.name], [t('Company', 'Empresa'), d.company], [t('Phone', 'Teléfono'), d.phone],
+    [t('Email', 'Correo'), d.email], [t('Best time to call', 'Mejor hora para llamar'), d.time],
+    [t('Topic', 'Tema'), d.topic && t('BSynch for larger crews', 'BSynch para cuadrillas grandes')],
+    [t('Still on paper', 'Sigue en papel'), d.message]
+  ].filter(x => x[1]).map(x => x.join(': ')).join('\n');
+  const viaEmail = (d, failed) => {
+    const text = compose(d), q = encodeURIComponent;
+    const subject = t('Call request from ', 'Solicitud de llamada de ') + (d.company || d.name);
+    $('a-mail').href = `mailto:${MAILBOX}?subject=${q(subject)}&body=${q(text)}`;
+    $('a-gmail').href = `https://mail.google.com/mail/?view=cm&to=${q(MAILBOX)}&su=${q(subject)}&body=${q(text)}`;
+    $('done-t').textContent = (failed ? t('We could not send it from here. ', 'No se pudo enviar desde aquí. ') : '') +
+      t(`Not sent yet. Press send in your email. If it did not open, use one of these to write to ${MAILBOX}.`,
+        `Todavía no se ha enviado. Presione enviar en su correo. Si no se abrió, use una de estas opciones para escribir a ${MAILBOX}.`);
+    $('done-m').textContent = text;
+    $('done-m').hidden = $('done-a').hidden = false;
+    $('copy').textContent = t('Copy the message', 'Copiar el mensaje');
+    done.hidden = false; done.focus();
+    location.href = $('a-mail').href;
   };
+  const mark = (id, msg) => {
+    const f = $('f-' + id);
+    $('e-' + id).textContent = msg;
+    msg ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid');
+  };
+  const check = d => {
+    const mailOk = /^\S+@\S+\.\S{2,}$/.test(d.email), none = !d.phone && !d.email;
+    mark('name', d.name ? '' : t('Add your name.', 'Escriba su nombre.'));
+    mark('phone', none ? t('Add a phone number or an email so we can reach you.', 'Escriba un teléfono o un correo para poder contactarle.')
+      : d.phone && d.phone.replace(/\D/g, '').length < 10 ? t('Add the full number, with area code.', 'Escriba el número completo, con código de área.') : '');
+    mark('email', d.email && !mailOk ? t('Check the email, like name@company.com.', 'Revise el correo, como nombre@empresa.com.') : '');
+    return form.querySelector('[aria-invalid]');
+  };
+  const read = () => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+  form.addEventListener('input', () => { done.hidden = true; if (form.querySelector('[aria-invalid]')) check(read()); });
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+    const d = read();
     if (d.website) return;
-    err.textContent = ''; done.hidden = true;
-    const bad = !d.name ? 'f-name' : !d.email || !$('f-email').checkValidity() ? 'f-email' : '';
-    for (const id of ['f-name', 'f-email']) $(id).toggleAttribute('aria-invalid', false);
-    if (bad) {
-      $(bad).setAttribute('aria-invalid', 'true');
-      err.textContent = bad === 'f-name' ? t('Add your name.', 'Escriba su nombre.') : t('Add an email address we can answer, like name@company.com.', 'Escriba un correo al que podamos responder, como nombre@empresa.com.');
-      $(bad).focus();
-      return;
-    }
-    last = compose(d);
+    done.hidden = true;
+    const bad = check(d);
+    if (bad) return bad.focus();
     if (!LEAD_ENDPOINT) return viaEmail(d);
     btn.disabled = true;
     try {
@@ -109,14 +134,16 @@
       const j = await r.json();
       if (!r.ok || !j.ok) throw 0;
       form.reset();
-      finish(t('We got your message and will answer by email.', 'Recibimos su mensaje y le respondemos por correo.'));
+      $('done-t').textContent = t('We got your request.', 'Recibimos su solicitud.');
+      $('done-m').hidden = $('done-a').hidden = true;
+      done.hidden = false; done.focus();
     } catch {
-      viaEmail(d);
+      viaEmail(d, true);
     }
     btn.disabled = false;
   });
   $('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(last); $('copy').textContent = t('Copied', 'Copiado'); }
-    catch { $('done-t').textContent = last; $('done-t').style.whiteSpace = 'pre-wrap'; }
+    try { await navigator.clipboard.writeText($('done-m').textContent); $('copy').textContent = t('Copied', 'Copiado'); }
+    catch { getSelection().selectAllChildren($('done-m')); }
   });
 }

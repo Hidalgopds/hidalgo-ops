@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidalgo Ops: saque su operación del papel</title>
+<meta name="description" content="Hidalgo Ops analiza cómo funciona de verdad su operación, corrige el proceso y construye el sistema digital a su medida. En Katy, Texas.">
+<link rel="canonical" href="https://hidalgoops.com/es/">
+<link rel="alternate" hreflang="en" href="https://hidalgoops.com/">
+<link rel="alternate" hreflang="es" href="https://hidalgoops.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://hidalgoops.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hidalgoops.com/es/">
+<meta property="og:title" content="Saque su operación del papel">
+<meta property="og:description" content="Primero corregimos el proceso. Después construimos el sistema. Katy, Texas.">
+<meta property="og:image" content="https://hidalgoops.com/assets/og-es.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14301f">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Hidalgo Ops","url":"https://hidalgoops.com/","email":"daniel@hidalgoops.com","image":"https://hidalgoops.com/assets/og-en.png","address":{"@type":"PostalAddress","addressLocality":"Katy","addressRegion":"TX","addressCountry":"US"},"areaServed":"Houston metropolitan area","knowsLanguage":["en","es"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top">
+  <a class="brand" href="./"><img src="../assets/logo.png" width="41" height="44" alt=""><span>Hidalgo Ops</span></a>
+  <nav aria-label="Principal">
+    <a href="#cost">Costo del papel</a>
+    <a href="#process">Cómo trabajamos</a>
+    <a href="#services">Servicios</a>
+    <a href="#bsynch">BSynch</a>
+  </nav>
+  <a class="lang" href="../" hreflang="en" lang="en">English</a>
+  <a class="btn small" href="#contact">Agendar llamada</a>
+</header>
+
+<main id="main">
+<section class="hero band">
+  <div class="wrap">
+    <div class="pitch">
+      <h1>Saque su operación del papel.</h1>
+      <p>Aprendemos cómo trabaja de verdad su cuadrilla, corregimos el proceso y construimos el sistema digital a su medida. Para empresas de construcción, industria y servicios en el área de Houston.</p>
+      <div class="row"><a class="btn" href="#contact">Agendar llamada gratis de 30 minutos</a>
+      <a class="link" href="#cost">Vea cuánto le cuesta el papel</a></div>
+    </div>
+    <figure class="compare" id="compare">
+      <div class="sheet digital">
+        <div class="head"><b>Parte diario</b><span class="ok">Enviado 4:52 PM</span></div>
+        <dl>
+          <div><dt>Cuadrilla</dt><dd>8 de 8 registrados</dd></div>
+          <div><dt>Horas</dt><dd>63.5, por persona</dd></div>
+          <div><dt>Avance</dt><dd>Tubería, área 3: 70%</dd></div>
+          <div><dt>Material</dt><dd>42 usados, quedan 18</dd></div>
+          <div><dt>Problema</dt><dd class="flag">Puerta de panel, 2 fotos</dd></div>
+          <div><dt>Firma</dt><dd>Supervisor, 4:52 PM</dd></div>
+        </dl>
+      </div>
+      <div class="sheet paper" aria-hidden="true">
+        <div class="head"><b>Parte diario</b><span>N.º 004417</span></div>
+        <dl>
+          <div><dt>Cuadrilla</dt><dd>7 y Toño?</dd></div>
+          <div><dt>Horas</dt><dd><s>56</s> &nbsp;como 60</dd></div>
+          <div><dt>Avance</dt><dd>igual q ayer</dd></div>
+          <div><dt>Material</dt><dd>se acabó??</dd></div>
+          <div><dt>Problema</dt><dd>puerta otra vez</dd></div>
+          <div><dt>Firma</dt><dd class="sig"><svg viewBox="0 0 150 40" fill="none"><path d="M4 28C16 4 24 4 22 22s-6 14 2 2 14-14 12 0 6 8 12-4 8 14 16 4 8-16 14-6 4 14 18 2 20-10 46-6"/></svg></dd></div>
+        </dl>
+        <i class="ring"></i>
+      </div>
+      <span class="bar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+      <input type="range" id="wipe" min="0" max="100" value="52" aria-label="Arrastre para comparar el parte en papel con el digital">
+      <figcaption>Arrástrelo. Mismo día, misma cuadrilla. Datos de ejemplo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="cost band" id="cost">
+  <div class="wrap">
+    <div class="intro">
+      <h2>El papel parece gratis hasta que cuenta las horas</h2>
+      <p>Ponga sus propios números. El ejemplo es una cuadrilla de 12 personas.</p>
+    </div>
+    <form class="calc" id="calc">
+      <label for="c-people">Personas que llenan papel<output for="c-people"></output><input id="c-people" type="range" min="1" max="100" value="12"></label>
+      <label for="c-min">Minutos por persona, al día<output for="c-min"></output><input id="c-min" type="range" min="5" max="60" step="5" value="15"></label>
+      <label for="c-office">Horas de oficina pasándolo en limpio, por semana<output for="c-office"></output><input id="c-office" type="range" min="0" max="60" value="6"></label>
+      <label for="c-rate">Costo de una hora, con impuestos y beneficios<output for="c-rate"></output><input id="c-rate" type="range" min="15" max="120" value="35"></label>
+    </form>
+    <div class="ticket" aria-live="polite">
+      <span>El papeleo le cuesta unos</span>
+      <strong id="total">$36,750</strong>
+      <span>al año, o <b id="hours">1,050</b> horas</span>
+      <div class="split"><i id="s-field"></i><i id="s-office"></i></div>
+      <p class="keys"><span>Campo <b id="k-field"></b></span><span>Oficina <b id="k-office"></b></span></p>
+      <button class="btn dark" type="button" id="use">Hablemos de este número</button>
+      <small>250 días de campo y 50 semanas de oficina al año. Es lo que cuesta ese tiempo hoy, no una promesa de ahorro. No incluye órdenes perdidas ni retrabajo.</small>
+    </div>
+  </div>
+</section>
+
+<section class="process band" id="process">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Primero corregimos la operación. Después la digitalizamos.</h2>
+      <p>Un software encima de un proceso roto le da el mismo desorden, más rápido.</p>
+    </div>
+    <ol>
+      <li><h3>Recorrer la operación</h3><p>Mapeamos cómo se mueve el trabajo hoy, con métodos Lean Six Sigma, y dónde se pierden tiempo e información.</p><p class="get">Recibe: un mapa del proceso y sus fallas</p></li>
+      <li><h3>Configurar el sistema</h3><p>Quitamos los pasos que sobran y configuramos las herramientas para sus sitios, cuadrillas y reportes.</p><p class="get">Recibe: un sistema funcionando para probar</p></li>
+      <li><h3>Implementarlo en sitio</h3><p>Estamos ahí en el arranque y entrenamos a la cuadrilla con su propio trabajo, no con diapositivas.</p><p class="get">Recibe: una cuadrilla que lo usa</p></li>
+      <li><h3>Mantenerlo al día</h3><p>Soporte mensual, actualizaciones y ajustes cuando su operación cambia.</p><p class="get">Recibe: alguien que responde</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="services band" id="services">
+  <div class="wrap">
+    <h2>Lo que podemos resolverle</h2>
+    <div class="list">
+      <article><h3>Consultoría de operaciones</h3><p>Si el trabajo se hace por costumbre y no por proceso, lo medimos, quitamos el desperdicio y rediseñamos el flujo antes de que gaste en tecnología.</p></article>
+      <article><h3>Digitalización de operaciones</h3><p>Partes, listas, órdenes y aprobaciones pasan del papel a un sistema hecho según cómo funciona su operación, de principio a fin.</p></article>
+      <article><h3>Tableros de KPI y reportes</h3><p>Tableros en Power BI o web con asistencia, avance, costos y problemas abiertos en una sola pantalla.</p></article>
+      <article><h3>Contratación y cuadrillas</h3><p>Solicitudes, ingreso y asignación de cuadrillas en un solo lugar, con un registro que puede consultar.</p></article>
+      <article><h3>Infraestructura en sitio</h3><p>Planificación de la parte física: WiFi industrial, cableado, sensores, cámaras y control de acceso. Lo que exige licencia lo instala personal con licencia.</p></article>
+      <article><h3>Presencia digital</h3><p>Google, LinkedIn y marca, para que la empresa se vea tan sólida en línea como lo es en la obra.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="product band" id="bsynch">
+  <div class="wrap">
+    <div class="intro">
+      <img src="../assets/bsynch.png" width="184" height="68" alt="BSynch">
+      <h2>Nuestro propio software, para lo que siempre veíamos en papel</h2>
+    </div>
+    <div class="flow">
+      <h3>BSynch para contratistas</h3>
+      <p>Para negocios de handyman, remodelación, pintura, plomería y electricidad. Ya disponible.</p>
+      <ul>
+        <li><b>Cotización</b><span>El cliente la acepta en línea</span></li>
+        <li><b>Agenda</b><span>Cada técnico recibe sus trabajos del día</span></li>
+        <li><b>Trabajo</b><span>Fotos, materiales y avance</span></li>
+        <li><b>Factura</b><span>En PDF, con aviso de vencida</span></li>
+      </ul>
+      <div class="row"><a class="btn" href="https://bsynch.com/signup?lang=es">Empezar 14 días gratis</a><a class="link" href="https://bsynch.com/marketing?lang=es">Ver funciones y precio</a></div>
+      <small>Sin tarjeta de crédito.</small>
+    </div>
+    <div class="large">
+      <h3>Para cuadrillas grandes</h3>
+      <p>La edición de operaciones en campo cubre registro de cuadrilla, horas, inventario y seguimiento de problemas. Aún no está a la venta al público. Hablamos con cada empresa por separado.</p>
+      <a class="link" href="#contact" data-topic="bsynch">Preguntar</a>
+    </div>
+  </div>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <div class="intro"><h2>Preguntas justas</h2>
+    <p>Hidalgo Ops nació de alguien que ha manejado cuadrillas, controlado producción y sacado operaciones del papel desde cero. Pregunte lo que le preguntaría a un compañero.</p></div>
+    <div class="qs">
+      <details open><summary>¿Tenemos que usar BSynch?</summary><p>No. Empezamos por su proceso. BSynch es una opción, igual que Power BI o un sistema hecho para usted.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>La primera llamada de 30 minutos es gratis. Después el precio depende de cuántos sitios y personas tenga y de lo que ya exista, así que cotizamos después de ver la operación.</p></details>
+      <details><summary>Mi cuadrilla no va a usar una app. ¿Entonces?</summary><p>Casi siempre es porque la app pide más trabajo que el papel. Diseñamos con quienes lo llenan y los entrenamos en sitio, en español o inglés.</p></details>
+      <details><summary>¿Dónde trabajan?</summary><p>Estamos en Katy, Texas, y vamos en persona a toda el área de Houston.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Cuéntenos qué sigue en papel</h2>
+      <p>Una llamada de 30 minutos, sin discurso de ventas. Si no podemos ayudarle, se lo decimos.</p>
+      <p>O escriba a<br><a class="mail" href="mailto:daniel@hidalgoops.com">daniel@hidalgoops.com</a></p>
+    </div>
+    <form id="lead" class="slip" novalidate>
+      <div class="two">
+        <label for="f-name">Su nombre<input id="f-name" name="name" autocomplete="name" required></label>
+        <label for="f-company">Empresa<input id="f-company" name="company" autocomplete="organization"></label>
+        <label for="f-email">Correo<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label for="f-phone">Teléfono (opcional)<input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label for="f-topic">¿Qué necesita?<select id="f-topic" name="topic">
+        <option value="unsure">Aún no sé, hablemos</option>
+        <option value="consulting">Consultoría de operaciones</option>
+        <option value="digital">Digitalización de operaciones</option>
+        <option value="kpi">Tableros de KPI y reportes</option>
+        <option value="crew">Contratación y cuadrillas</option>
+        <option value="infra">Infraestructura en sitio</option>
+        <option value="presence">Presencia digital</option>
+        <option value="bsynch">BSynch para cuadrillas grandes</option>
+      </select></label>
+      <label for="f-msg">¿Cuál es el mayor dolor de cabeza hoy?<textarea id="f-msg" name="message" rows="4"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn dark" type="submit">Enviar mensaje</button>
+      <div class="done" id="done" tabindex="-1" hidden><p id="done-t"></p><button type="button" class="link" id="copy">Copiar el mensaje</button></div>
+      <noscript><p>Este formulario necesita JavaScript. Escríbanos por correo.</p></noscript>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p class="slogan">La forma inteligente de hacer el trabajo.</p>
+  <p>Hidalgo Ops<br>Katy, Texas</p>
+  <p><a href="mailto:daniel@hidalgoops.com">daniel@hidalgoops.com</a><br><a href="https://bsynch.com/">bsynch.com</a></p>
+  <p>&copy; 2026 Hidalgo Ops</p>
+</div></footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

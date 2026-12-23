@@ -3,7 +3,7 @@
   // the visitor's email app instead. It never claims a message was sent unless
   // the server answered {"ok": true}.
   const LEAD_ENDPOINT = '';
-  const MAILBOX = 'daniel@hidalgoops.com';
+  const MAILBOX = 'info@hidalgoops.com';
 
   const es = document.documentElement.lang === 'es';
   const t = (en, sp) => es ? sp : en;

@@ -1,8 +1,8 @@
 {
-  // Where the contact form posts its JSON. While this is empty, the form opens
-  // the visitor's email app instead. It never claims a message was sent unless
-  // the server answered {"ok": true}.
-  const LEAD_ENDPOINT = '';
+  // The contact form saves its leads in BSynch (Marketing, sales leads). If BSynch
+  // does not answer {"ok": true}, the form offers the visitor an email with the
+  // request already written. It never claims a message was sent when it was not.
+  const LEAD_ENDPOINT = 'https://bsynch.com/api/public/marketing/lead';
   const MAILBOX = 'info@hidalgoops.com';
 
   const es = document.documentElement.lang === 'es';
@@ -84,7 +84,6 @@
 
   // Contact form
   const form = $('lead'), done = $('done'), btn = $('go');
-  if (LEAD_ENDPOINT) { btn.textContent = t('Request my call', 'Solicitar mi llamada'); $('note').hidden = true; }
   const compose = d => [
     [t('Name', 'Nombre'), d.name], [t('Company', 'Empresa'), d.company], [t('Phone', 'Teléfono'), d.phone],
     [t('Email', 'Correo'), d.email], [t('Best time to call', 'Mejor hora para llamar'), d.time],
@@ -127,20 +126,31 @@
     done.hidden = true;
     const bad = check(d);
     if (bad) return bad.focus();
-    if (!LEAD_ENDPOINT) return viaEmail(d);
+    const label = btn.textContent;
     btn.disabled = true;
+    btn.textContent = t('Sending', 'Enviando');
+    // BSynch has no fields for the time and the topic, so they travel inside the message
+    const message = [
+      `${t('Best time to call', 'Mejor hora para llamar')}: ${d.time}`,
+      d.topic && t('Topic: BSynch for larger crews', 'Tema: BSynch para cuadrillas grandes'),
+      d.message
+    ].filter(Boolean).join('\n');
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...d, lang: es ? 'es' : 'en', source: 'hidalgoops.com' }) });
+      const r = await fetch(LEAD_ENDPOINT, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({ name: d.name, company: d.company, phone: d.phone, email: d.email, message, lang: es ? 'es' : 'en' })
+      });
       const j = await r.json();
       if (!r.ok || !j.ok) throw 0;
-      form.reset();
-      $('done-t').textContent = t('We got your request.', 'Recibimos su solicitud.');
+      form.reset(); $('f-topic').value = '';
+      $('done-t').textContent = t('We got your request. We will contact you to set the time.', 'Recibimos su solicitud. Le contactaremos para acordar la hora.');
       $('done-m').hidden = $('done-a').hidden = true;
       done.hidden = false; done.focus();
     } catch {
       viaEmail(d, true);
     }
     btn.disabled = false;
+    btn.textContent = label;
   });
   $('copy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('done-m').textContent); $('copy').textContent = t('Copied', 'Copiado'); }
